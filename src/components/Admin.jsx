@@ -278,15 +278,24 @@ function ProductForm({ initial, categories, defaultCategory, onSave, onCancel })
           <input className="field" inputMode="numeric" value={form.price} onChange={set('price')} placeholder="3500000" />
         </label>
         <label>
-          {form.colors.length ? 'Cantidad total (suma de los colores)' : 'Cantidad disponible'}
+          {form.colors.length > 1 ? 'Cantidad total (suma de los colores)' : 'Cantidad disponible'}
+          {/* Con un solo color la cantidad se edita aquí; con varios, se edita en cada color (más abajo) y esto es la suma. */}
           <input
             className="field"
             type="number"
             min="0"
-            readOnly={form.colors.length > 0}
-            value={form.colors.length ? form.colors.reduce((n, c) => n + (parseInt(c.stock, 10) || 0), 0) : form.stock}
-            onChange={set('stock')}
+            readOnly={form.colors.length > 1}
+            title={form.colors.length > 1 ? 'Con varios colores, cambia la cantidad de cada uno más abajo.' : undefined}
+            value={
+              form.colors.length > 1
+                ? form.colors.reduce((n, c) => n + (parseInt(c.stock, 10) || 0), 0)
+                : form.colors.length === 1
+                  ? (form.colors[0].stock ?? 0)
+                  : form.stock
+            }
+            onChange={form.colors.length === 1 ? (e) => setColor(0, { stock: e.target.value }) : set('stock')}
           />
+          {form.colors.length > 1 && <small style={{ color: 'var(--ash)', fontWeight: 400 }}>Con varios colores, cambia la cantidad de cada uno más abajo.</small>}
         </label>
         <label>
           {category?.specLabel || 'Detalle'}
