@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { NAVIDAD } from '../lib/navidad'
 import { BUILTIN_CATEGORIES, categoryHref, seriesOf } from '../lib/data'
 import { LOGO } from '../lib/assets'
 
@@ -90,7 +91,7 @@ export default function Header({ route, products, categories, cartCount, onCart 
   const content = mega ? buildMega(mega, products, categories) : null
 
   return (
-    <header className={`topbar ${open ? 'is-open' : ''}`} onMouseLeave={hideMega}>
+    <header className={`topbar ${open ? 'is-open' : ''} ${NAVIDAD ? 'topbar-xmas' : ''}`} onMouseLeave={hideMega}>
       <div className="wrap topbar-in">
         <a className="brand" href="#/" aria-label="Zona Originals, inicio" onClick={closeAll}>
           <img src={LOGO} alt="" width="28" height="28" />

@@ -4,6 +4,7 @@ import Modal from './Modal'
 import Reveal from './Reveal'
 import ProductCard from './ProductCard'
 import { categoryHref, has3d, waLink } from '../lib/data'
+import { NAVIDAD } from '../lib/navidad'
 import Visit from './Visit'
 import { Testimonials, TikTokVideos } from './Social'
 
@@ -31,10 +32,10 @@ export default function Home({ products, categories, settings, onOpen, onAdd }) 
       {featured.length > 0 && (
         <section className="section">
           <div className="wrap">
-            <Reveal className="panel">
+            <Reveal className={`panel ${NAVIDAD ? 'dest-xmas' : ''}`}>
               <header className="section-head">
-                <h2 className="h2">Destacados</h2>
-                <p className="sub">Los iPhone que más se llevan.</p>
+                <h2 className="h2">{NAVIDAD ? 'Regalos destacados' : 'Destacados'}</h2>
+                <p className="sub">{NAVIDAD ? 'Los iPhone que más se regalan esta Navidad.' : 'Los iPhone que más se llevan.'}</p>
               </header>
               <div className="grid">
                 {featured.map((p, i) => (
@@ -53,7 +54,7 @@ export default function Home({ products, categories, settings, onOpen, onAdd }) 
 
       <section className="section">
         <div className="wrap">
-          <div className="paths">
+          <div className={`paths ${NAVIDAD ? 'paths-xmas' : ''}`}>
             {pathsFor(categories).map(([href, t, d], i) => (
               <Reveal as="a" key={t} href={href} className="path" delay={i * 90}>
                 <span className="path-t">{t}</span>
@@ -69,7 +70,7 @@ export default function Home({ products, categories, settings, onOpen, onAdd }) 
 
       <section className="section" aria-labelledby="local">
         <div className="wrap">
-          <Reveal className="panel local">
+          <Reveal className={`panel local ${NAVIDAD ? 'local-xmas' : ''}`}>
             <header className="section-head">
               <p className="eyebrow">El local</p>
               <h2 className="h2" id="local">

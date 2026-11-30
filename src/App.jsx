@@ -11,6 +11,8 @@ import Admin from './components/Admin'
 import Showcase from './components/Showcase'
 import { Footer } from './components/Info'
 import SocialFloat from './components/SocialFloat'
+import Snow from './components/Snow'
+import { NAVIDAD } from './lib/navidad'
 import { PrivacyPage, TermsPage } from './components/Legal'
 
 function useHash() {
@@ -24,6 +26,11 @@ function useHash() {
 }
 
 export default function App() {
+  // Modo Navidad: marca la página para que el pie y las páginas de categorías lleven el estilo navideño.
+  useEffect(() => {
+    if (NAVIDAD) document.documentElement.dataset.xmas = 'on'
+  }, [])
+
   const hash = useHash()
   // Productos, categorías, ajustes y reseñas viven en la nube (Supabase). Solo el administrador puede escribir.
   const { session, isAdmin, ready: authReady } = useSession()
@@ -169,6 +176,7 @@ export default function App() {
       </main>
       <Footer settings={settings} categories={categories} />
       <SocialFloat settings={settings} />
+      {NAVIDAD && <Snow />}
 
       {cartOpen && (
         <Cart

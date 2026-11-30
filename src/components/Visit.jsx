@@ -1,4 +1,5 @@
 import { waLink } from '../lib/data'
+import { NAVIDAD } from '../lib/navidad'
 import MapEmbed from './MapEmbed'
 import Reveal from './Reveal'
 
@@ -15,7 +16,7 @@ export default function Visit({ settings }) {
   return (
     <section className="section" aria-labelledby="visita">
       <div className="wrap">
-        <Reveal className="panel visit">
+        <Reveal className={`panel visit ${NAVIDAD ? 'visit-xmas' : ''}`}>
           <div className="visit-info">
             <p className="eyebrow">Visítanos</p>
             <h2 className="display visit-title" id="visita">

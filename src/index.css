@@ -3413,3 +3413,374 @@ select option:checked {
   transform: none;
   transition: none;
 }
+
+/* ---------- Modo Navidad (portada) ---------- */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snow span {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.7;
+  animation: snow-fall linear infinite;
+}
+
+@keyframes snow-fall {
+  to {
+    transform: translate3d(var(--drift, 20px), 105vh, 0);
+  }
+}
+
+.hero-xmas .hero-in {
+  z-index: 2;
+}
+
+.hero-xmas::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 4px;
+  background: #c8102e;
+}
+
+.hero-xmas .eyebrow {
+  color: #d4af37;
+}
+
+.hero-xmas-a .btn-primary {
+  background: #c8102e;
+  color: #fff;
+}
+
+.hero-xmas-a .btn-ghost {
+  border-color: #d4af37;
+  color: #d4af37;
+}
+
+.hero-xmas-b .eyebrow {
+  color: #e8d9a0;
+}
+
+.hero-xmas-b .hero-store {
+  filter: blur(1.5px) brightness(0.42) sepia(0.6) hue-rotate(95deg) saturate(1.4);
+}
+
+.hero-xmas-b .btn-primary {
+  background: #e8d9a0;
+  color: #0d2018;
+}
+
+.hero-xmas-b .btn-ghost {
+  border-color: #a9c2b4;
+  color: #a9c2b4;
+}
+
+.hero-xmas-c .eyebrow {
+  color: var(--ash);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}
+
+/* ---------- Modo Navidad (menú) ---------- */
+/* Cinta roja, subrayado dorado, gorro de Papá Noel sobre el logo y guirnalda de luces de colores */
+.topbar-xmas {
+  position: relative;
+  border-bottom: 3px solid #c8102e;
+}
+
+.topbar-xmas .topnav a::after {
+  background: #d4af37;
+}
+
+.topbar-xmas .brand {
+  position: relative;
+}
+
+.topbar-xmas .brand::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: -5px;
+  z-index: 1;
+  width: 30px;
+  height: 24px;
+  transform: rotate(-14deg);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath d='M5 25C6 11 17 3 30 7c-4 2-6 6-6 11z' fill='%23c8102e'/%3E%3Cpath d='M3 24q13-6 26-6l1 7q-14 1-27 5z' fill='%23fff'/%3E%3Ccircle cx='31' cy='7' r='4.5' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.topbar-xmas::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -11px;
+  left: 0;
+  height: 8px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 3px at 6px 4px, #c8102e 90%, transparent 100%) 0 0 / 56px 8px,
+    radial-gradient(circle 3px at 20px 4px, #d4af37 90%, transparent 100%) 0 0 / 56px 8px,
+    radial-gradient(circle 3px at 34px 4px, #2e9e5b 90%, transparent 100%) 0 0 / 56px 8px,
+    radial-gradient(circle 3px at 48px 4px, #fff 90%, transparent 100%) 0 0 / 56px 8px;
+  animation: xmas-twinkle 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes xmas-twinkle {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar-xmas::after {
+    animation: none;
+  }
+}
+
+/* ---------- Modo Navidad (Destacados) ---------- */
+/* Oro fino: línea dorada, ornamento bajo el título y botón borgoña */
+.dest-xmas {
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.4);
+}
+
+.dest-xmas .section-head::before {
+  content: 'SELECCIÓN DE NAVIDAD';
+  display: block;
+  margin-bottom: 10px;
+  color: #d4af37;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+}
+
+.dest-xmas .h2::after {
+  content: '✦';
+  display: block;
+  margin-top: 10px;
+  color: #d4af37;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.dest-xmas .card {
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.22);
+}
+
+.dest-xmas .card-foot .btn {
+  background: #9b1b30;
+}
+
+/* ---------- Modo Navidad (categorías) ---------- */
+/* Nieve acumulada sobre cada ficha */
+.paths-xmas .path {
+  position: relative;
+  overflow: hidden;
+}
+
+.paths-xmas .path::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 14px;
+  pointer-events: none;
+  background:
+    linear-gradient(#f3f6fa, #f3f6fa) 0 0 / 100% 4px no-repeat,
+    radial-gradient(circle 8px at 18px 3px, #f3f6fa 98%, transparent) 0 0 / 52px 14px repeat-x,
+    radial-gradient(circle 6px at 42px 3px, #e3e9f1 98%, transparent) 0 0 / 52px 14px repeat-x;
+}
+
+.paths-xmas .path-go {
+  color: #fff;
+}
+
+/* ---------- Modo Navidad (el local) ---------- */
+/* Oro fino en el panel y las tarjetas, con un listón rojo colgando en cada una */
+.local-xmas {
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.4);
+}
+
+.local-xmas .eyebrow {
+  color: #d4af37;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.local-xmas .step {
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.22);
+}
+
+.local-xmas .step::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 28px;
+  width: 16px;
+  height: 38px;
+  background: #b3202e;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  pointer-events: none;
+}
+
+.local-xmas .step h3 {
+  margin-top: 28px;
+}
+
+.local-xmas .step-go {
+  color: #d4af37;
+}
+
+/* ---------- Modo Navidad (visítanos) ---------- */
+/* Borgoña profundo, marco dorado en el mapa y un listón de regalo rojo por el borde izquierdo */
+.visit-xmas {
+  position: relative;
+  overflow: hidden;
+  background: #1a0f12;
+}
+
+.visit-xmas::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 22px;
+  width: 12px;
+  background: #b3202e;
+  box-shadow: -1px 0 0 #d4af37, 1px 0 0 #d4af37;
+  pointer-events: none;
+}
+
+.visit-xmas .visit-info {
+  padding-left: 28px;
+}
+
+.visit-xmas .eyebrow {
+  color: #d9c58a;
+}
+
+.visit-xmas .visit-title,
+.visit-xmas .visit-address {
+  color: #f6efe0;
+}
+
+.visit-xmas .map {
+  box-shadow: 0 0 0 1px #d4af37;
+}
+
+.visit-xmas .visit-links a {
+  color: #d4af37;
+  border-color: #d4af37;
+}
+
+/* ---------- Modo Navidad (pie de página y páginas de categorías) ---------- */
+/* Cinta roja arriba del pie, títulos dorados, listones rojos en las fichas de generación */
+[data-xmas] .footer {
+  border-top: 3px solid #b3202e;
+}
+
+[data-xmas] .footer h4 {
+  color: #d4af37;
+}
+
+[data-xmas] .footer a:not(.brand):hover {
+  color: #d4af37;
+}
+
+[data-xmas] .page-head .eyebrow {
+  color: #d4af37;
+}
+
+[data-xmas] .gen {
+  position: relative;
+  overflow: hidden;
+}
+
+
+[data-xmas] .panel:not(.dest-xmas):not(.local-xmas):not(.visit-xmas) {
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.3);
+}
+
+[data-xmas] .pill.on {
+  background: #b3202e;
+  color: #fff;
+}
+
+/* Modo Navidad: páginas de MacBook, AppleWatch, Perfumes y gorras, con el mismo estilo que la de iPhone */
+[data-xmas] .showcase-eyebrow {
+  color: #d4af37;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+[data-xmas] .showcase-media {
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.4);
+}
+
+[data-xmas] .showcase-media::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24px;
+  z-index: 2;
+  width: 14px;
+  height: 34px;
+  background: #b3202e;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  pointer-events: none;
+}
+
+/* Modo Navidad: moño rojo en cada producto y en cada ficha (generaciones y categorías) */
+[data-xmas] .card,
+[data-xmas] .gen,
+[data-xmas] .path {
+  position: relative;
+}
+
+[data-xmas] .card::before,
+[data-xmas] .gen::before,
+[data-xmas] .path::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  width: 46px;
+  height: 34px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 34'%3E%3Cpath d='M23 17C14 3 2 2 3 12c1 9 12 8 20 5zM23 17C32 3 44 2 43 12c-1 9-12 8-20 5z' fill='%23c8102e'/%3E%3Cpath d='M23 17l-9 15 5-2 4-6 4 6 5 2z' fill='%23a30d25'/%3E%3Ccircle cx='23' cy='16' r='4.5' fill='%23e0243f'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+[data-xmas] .gen::before {
+  top: 10px;
+  right: 10px;
+  width: 38px;
+  height: 28px;
+}
+
+[data-xmas] .path::after {
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 28px;
+}
